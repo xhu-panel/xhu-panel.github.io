@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>熙弧面板 · XHU-GoPanel · 轻量 Linux 服务器运维面板</title>
+<meta name="description" content="基于 Go + Vue 3 的轻量 Linux 服务器运维面板：网站、Nginx、SSL、数据库、文件、日志、Web 终端与计划任务。">
+<style>
+:root{
+  --bg:#0a0e1a; --bg2:#0f1628; --card:#141c31; --card2:#1a2440;
+  --line:rgba(148,163,184,.16); --text:#e8edfa; --muted:#94a3c4;
+  --brand:#6f69e5; --brand2:#22d3ee; --warn:#f6b94c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.glow{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(620px 380px at 18% -8%,rgba(111,105,229,.24),transparent 70%),
+  radial-gradient(540px 360px at 88% 4%,rgba(34,211,238,.14),transparent 70%)}
+header{position:sticky;top:0;z-index:20;background:rgba(10,14,26,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;letter-spacing:.2px}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#9358e8 55%,var(--brand2));display:grid;place-items:center;font-size:20px;font-weight:800;box-shadow:0 6px 20px rgba(111,105,229,.35)}
+.nav-links{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:14px}
+.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;transition:.2s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#8b5cf6);color:#fff;box-shadow:0 8px 26px rgba(111,105,229,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(111,105,229,.45)}
+.btn-ghost{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--text)}
+.btn-ghost:hover{border-color:rgba(111,105,229,.6);background:rgba(111,105,229,.12)}
+.btn-sm{padding:8px 14px;font-size:13px}
+section{position:relative}
+.hero{padding:82px 0 64px;overflow:hidden}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(246,185,76,.35);background:rgba(246,185,76,.1);color:var(--warn);font-size:13px;font-weight:600;margin-bottom:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px var(--warn)}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.18;letter-spacing:-1px;font-weight:800;max-width:820px}
+h1 .grad{background:linear-gradient(100deg,#a5b4fc 10%,#6f69e5 50%,#22d3ee 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:20px;font-size:17px;color:var(--muted);max-width:700px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.fact{padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.025);font-size:13px;color:var(--muted)}
+.fact b{color:var(--text);font-weight:600}
+.sec{padding:64px 0}
+.sec-head{margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--brand2);font-weight:700;margin-bottom:8px}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.4px}
+.sub{color:var(--muted);font-size:15px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:22px;transition:.2s}
+.card:hover{border-color:rgba(111,105,229,.5);transform:translateY(-3px)}
+.ico{width:38px;height:38px;border-radius:10px;background:rgba(111,105,229,.16);color:#a5b4fc;display:grid;place-items:center;margin-bottom:14px;font-size:19px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13.5px;line-height:1.7}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot img{width:100%;display:block;background:#0d1424;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.shot figcaption{padding:11px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+pre{background:#090d18;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:13px;color:#cbd5f5;line-height:1.75;margin-top:14px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+pre .c{color:#64748b}
+ul{list-style:none;display:grid;gap:10px;margin-top:14px}
+li{position:relative;padding-left:20px;color:var(--muted);font-size:14px}
+li:before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.warn{margin-top:18px;padding:16px 18px;border-radius:11px;border:1px solid rgba(246,185,76,.32);background:rgba(246,185,76,.08);color:#f3d6a4;font-size:13.5px}
+.warn b{color:var(--warn)}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13px;margin-top:40px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:640px){.nav-links a:not(.btn){display:none}.grid,.shots{grid-template-columns:1fr}.hero{padding:56px 0 40px}.sec{padding:44px 0}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mark">熙</span> 熙弧面板 <span style="color:var(--muted);font-weight:500;font-size:13px">XHU-GoPanel</span></a>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#shots">截图</a>
+      <a href="#start">快速开始</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/ssb85326-eng/XHU-GoPanel" target="_blank" rel="noopener">GitHub 仓库</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="badge"><span class="dot"></span> v0.7.0-preview · 约 70% 完成 · 预览版</div>
+      <h1><span class="grad">熙弧面板</span> · 轻量、清爽的<br>Linux 服务器运维面板</h1>
+      <p class="lead">熙弧（XHU = Xi Hu），Go 单二进制后端 + Vue 3 前端，零第三方 Go 依赖。把建站、Nginx、SSL、数据库、文件、日志、Web 终端与计划任务收进一个干净界面。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/ssb85326-eng/XHU-GoPanel" target="_blank" rel="noopener">查看源码 · Star 支持</a>
+        <a class="btn btn-ghost" href="https://github.com/ssb85326-eng/XHU-GoPanel/releases/tag/v0.7.0-preview" target="_blank" rel="noopener">下载 v0.7.0-preview</a>
+      </div>
+      <div class="facts">
+        <span class="fact"><b>Go 1.19+</b> 纯标准库</span>
+        <span class="fact"><b>Vue 3</b> + Ant Design Vue</span>
+        <span class="fact"><b>Apache-2.0</b> 开源协议</span>
+        <span class="fact"><b>单二进制</b> 部署简单</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker">Features</div><h2>已实现的 8 个模块</h2><p class="sub">围绕一台 Linux 服务器的日常运维，界面与交互持续打磨中。</p></div>
+      <div class="grid">
+        <div class="card"><div class="ico">◉</div><h3>概览监控</h3><p>CPU / 内存 / 磁盘 / 网络实时曲线、悬停详情与 top 进程，WebSocket 持续推送。</p></div>
+        <div class="card"><div class="ico">▤</div><h3>网站与 SSL</h3><p>建站部署、Nginx 配置生成与预览、PHP 切换、ACME HTTP-01 证书申请与续订。</p></div>
+        <div class="card"><div class="ico">⛁</div><h3>数据库</h3><p>MySQL / MariaDB、PostgreSQL、Redis 实例与库表管理，支持备份与恢复。</p></div>
+        <div class="card"><div class="ico">▥</div><h3>文件管理</h3><p>默认网站目录 /www/wwwroot，可主动切换系统根目录，上传下载、编辑与回收站。</p></div>
+        <div class="card"><div class="ico">≡</div><h3>日志</h3><p>操作日志自动采集、接口与 MCP 调用、面板与应用安装日志，支持保留策略与 CSV 导出。</p></div>
+        <div class="card"><div class="ico">⌘</div><h3>Web 终端</h3><p>本机 bash 与 SSH 多标签、主机指纹校验、凭据加密、主题、常用命令与会话回放。</p></div>
+        <div class="card"><div class="ico">◷</div><h3>计划任务</h3><p>5 段 Cron 调度，支持 Shell、网站/数据库/目录备份与清理旧文件，完整执行日志。</p></div>
+        <div class="card"><div class="ico">◈</div><h3>软件商店</h3><p>应用目录、真实服务状态、安装卸载任务与安装日志。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="shots">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker">Screenshots</div><h2>界面预览</h2><p class="sub">以下为脱敏后的自拍截图，均来自真实面板界面。</p></div>
+      <div class="shots">
+        <figure class="shot"><img loading="lazy" src="https://raw.githubusercontent.com/ssb85326-eng/XHU-GoPanel/main/docs/screenshots/overview.png" alt="概览监控"><figcaption>概览 · 实时监控与负载趋势</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="https://raw.githubusercontent.com/ssb85326-eng/XHU-GoPanel/main/docs/screenshots/sites.png" alt="网站管理"><figcaption>网站 · 建站与配置</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="https://raw.githubusercontent.com/ssb85326-eng/XHU-GoPanel/main/docs/screenshots/files.png" alt="文件管理"><figcaption>文件 · 双作用域目录浏览</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="https://raw.githubusercontent.com/ssb85326-eng/XHU-GoPanel/main/docs/screenshots/logs.png" alt="日志"><figcaption>日志 · 操作审计与导出</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="https://raw.githubusercontent.com/ssb85326-eng/XHU-GoPanel/main/docs/screenshots/terminal.png" alt="终端"><figcaption>终端 · 多标签与 SSH</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="https://raw.githubusercontent.com/ssb85326-eng/XHU-GoPanel/main/docs/screenshots/cron.png" alt="计划任务"><figcaption>计划任务 · Cron 与执行日志</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="start">
+    <div class="wrap two">
+      <div class="panel">
+        <div class="kicker">Quick Start</div><h2>快速开始</h2>
+        <p class="sub">环境要求：Linux（Debian / Ubuntu / CentOS 等）、Go 1.19+、Node.js 18+、Nginx。</p>
+        <pre><span class="c"># 1. 克隆并编译后端</span>
+git clone https://github.com/ssb85326-eng/XHU-GoPanel.git
+cd XHU-GoPanel/backend
+GOOS=linux GOARCH=amd64 go build -o panel-go .
+
+<span class="c"># 2. 构建前端</span>
+cd ..
+npm ci &amp;&amp; npm run build
+
+<span class="c"># 3. 一键安装（或按 README 手动部署）</span>
+sudo bash scripts/install.sh</pre>
+        <p class="sub" style="margin-top:14px">Nginx 反代示例、systemd 服务文件见仓库 <code>deploy/</code> 目录。</p>
+      </div>
+      <div class="panel">
+        <div class="kicker">Roadmap</div><h2>开发中</h2>
+        <ul>
+          <li>Docker 容器与镜像管理</li>
+          <li>安全与登录加固（P0 优先级）</li>
+          <li>防火墙规则管理</li>
+          <li>WAF 与访问控制</li>
+          <li>系统设置、稳定性测试与文档完善</li>
+        </ul>
+        <div class="warn"><b>预览版提示：</b>当前完成约 70%，配置与数据结构仍可能变动，<b>不建议用于生产环境</b>。面板涉及 root 级操作，请通过 Nginx 反代 + HTTPS 部署，并启用 <code>PANEL_REQUIRE_AUTH=1</code>，仅用于可信网络。</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>熙弧面板 · XHU-GoPanel · Apache-2.0 · 由 Go + Vue 3 构建</div>
+    <div><a href="https://github.com/ssb85326-eng/XHU-GoPanel" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/ssb85326-eng/XHU-GoPanel/releases" target="_blank" rel="noopener">Releases</a> · <a href="https://github.com/ssb85326-eng/XHU-GoPanel/issues" target="_blank" rel="noopener">Issues</a></div>
+  </div>
+</footer>
+</body>
+</html>
