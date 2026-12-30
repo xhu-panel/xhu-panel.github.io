@@ -89,12 +89,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="badge"><span class="dot"></span> v1.0.0 · 12/12 模块全部完成 · 稳定版</div>
+      <div class="badge"><span class="dot"></span> v1.0.1 · 12/12 模块全部完成 · 稳定版（环境自备）</div>
       <h1><span class="grad">熙弧面板</span> · 轻量、清爽的<br>Linux 服务器运维面板</h1>
-      <p class="lead">熙弧（XHU = Xi Hu），Go 单二进制后端 + Vue 3 前端，零第三方 Go 依赖。建站、SSL、数据库、文件、日志、Web 终端、计划任务、Docker、防火墙、安全与系统设置，一个界面全部搞定。</p>
+      <p class="lead">熙弧（XHU = Xi Hu），Go 单二进制后端 + Vue 3 前端，零第三方 Go 依赖。只安装面板本体，不捆绑运行环境；Nginx、数据库、PHP、Docker 与站点由你自己安装创建，面板负责统一管理。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/xhu-panel/XHU-GoPanel" target="_blank" rel="noopener">查看源码 · Star 支持</a>
-        <a class="btn btn-ghost" href="https://github.com/xhu-panel/XHU-GoPanel/releases/tag/v1.0.0" target="_blank" rel="noopener">下载 v1.0.0</a>
+        <a class="btn btn-ghost" href="https://github.com/xhu-panel/XHU-GoPanel/releases/tag/v1.0.1" target="_blank" rel="noopener">下载 v1.0.1</a>
       </div>
       <div class="facts">
         <span class="fact"><b>Go 1.19+</b> 纯标准库</span>
@@ -143,19 +143,14 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
     <div class="wrap two">
       <div class="panel">
         <div class="kicker">Quick Start</div><h2>快速开始</h2>
-        <p class="sub">环境要求：Linux（Debian / Ubuntu / CentOS 等）、Go 1.19+、Node.js 18+、Nginx。</p>
-        <pre><span class="c"># 1. 克隆并编译后端</span>
-git clone https://github.com/xhu-panel/XHU-GoPanel.git
-cd XHU-GoPanel/backend
-GOOS=linux GOARCH=amd64 go build -o panel-go .
+        <p class="sub">环境要求：Linux x86_64 + systemd + curl / tar。<b>面板不安装任何环境</b>，Nginx / MySQL / PHP / Docker 与站点由你按需自行安装。</p>
+        <pre><span class="c"># 下载面板本体安装脚本（仅装面板，不装环境）</span>
+curl -fsSL https://raw.githubusercontent.com/xhu-panel/XHU-GoPanel/main/scripts/install.sh -o install.sh
+sudo bash install.sh
 
-<span class="c"># 2. 构建前端</span>
-cd ..
-npm ci &amp;&amp; npm run build
-
-<span class="c"># 3. 一键安装（或按 README 手动部署）</span>
-sudo bash scripts/install.sh</pre>
-        <p class="sub" style="margin-top:14px">Nginx 反代示例、systemd 服务文件见仓库 <code>deploy/</code> 目录。</p>
+<span class="c"># 之后自行安装所需环境并创建站点</span>
+<span class="c"># 如需域名访问，自行安装 Nginx 后参考 deploy/nginx.conf.example</span></pre>
+        <p class="sub" style="margin-top:14px">安装后生成随机管理员密码；Nginx 反代示例与 systemd 服务文件见仓库 <code>deploy/</code> 目录。</p>
       </div>
       <div class="panel">
         <div class="kicker">Next</div><h2>后续演进</h2>
