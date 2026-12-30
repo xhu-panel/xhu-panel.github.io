@@ -89,12 +89,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="badge"><span class="dot"></span> v0.7.0-preview · 约 70% 完成 · 预览版</div>
+      <div class="badge"><span class="dot"></span> v1.0.0 · 12/12 模块全部完成 · 稳定版</div>
       <h1><span class="grad">熙弧面板</span> · 轻量、清爽的<br>Linux 服务器运维面板</h1>
-      <p class="lead">熙弧（XHU = Xi Hu），Go 单二进制后端 + Vue 3 前端，零第三方 Go 依赖。把建站、Nginx、SSL、数据库、文件、日志、Web 终端与计划任务收进一个干净界面。</p>
+      <p class="lead">熙弧（XHU = Xi Hu），Go 单二进制后端 + Vue 3 前端，零第三方 Go 依赖。建站、SSL、数据库、文件、日志、Web 终端、计划任务、Docker、防火墙、安全与系统设置，一个界面全部搞定。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/xhu-panel/XHU-GoPanel" target="_blank" rel="noopener">查看源码 · Star 支持</a>
-        <a class="btn btn-ghost" href="https://github.com/xhu-panel/XHU-GoPanel/releases/tag/v0.7.0-preview" target="_blank" rel="noopener">下载 v0.7.0-preview</a>
+        <a class="btn btn-ghost" href="https://github.com/xhu-panel/XHU-GoPanel/releases/tag/v1.0.0" target="_blank" rel="noopener">下载 v1.0.0</a>
       </div>
       <div class="facts">
         <span class="fact"><b>Go 1.19+</b> 纯标准库</span>
@@ -107,7 +107,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 
   <section class="sec" id="features">
     <div class="wrap">
-      <div class="sec-head"><div class="kicker">Features</div><h2>已实现的 8 个模块</h2><p class="sub">围绕一台 Linux 服务器的日常运维，界面与交互持续打磨中。</p></div>
+      <div class="sec-head"><div class="kicker">Features</div><h2>已实现的 12 个模块</h2><p class="sub">围绕一台 Linux 服务器的日常运维，从建站到容器、防火墙与登录安全，全部覆盖。</p></div>
       <div class="grid">
         <div class="card"><div class="ico">◉</div><h3>概览监控</h3><p>CPU / 内存 / 磁盘 / 网络实时曲线、悬停详情与 top 进程，WebSocket 持续推送。</p></div>
         <div class="card"><div class="ico">▤</div><h3>网站与 SSL</h3><p>建站部署、Nginx 配置生成与预览、PHP 切换、ACME HTTP-01 证书申请与续订。</p></div>
@@ -117,6 +117,10 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
         <div class="card"><div class="ico">⌘</div><h3>Web 终端</h3><p>本机 bash 与 SSH 多标签、主机指纹校验、凭据加密、主题、常用命令与会话回放。</p></div>
         <div class="card"><div class="ico">◷</div><h3>计划任务</h3><p>5 段 Cron 调度，支持 Shell、网站/数据库/目录备份与清理旧文件，完整执行日志。</p></div>
         <div class="card"><div class="ico">◈</div><h3>软件商店</h3><p>应用目录、真实服务状态、安装卸载任务与安装日志。</p></div>
+        <div class="card"><div class="ico">⬡</div><h3>登录与安全</h3><p>PBKDF2 凭据、24h 会话与在线改密；SSH 加固项、root 公钥自助录入与 fail2ban 状态。</p></div>
+        <div class="card"><div class="ico">▣</div><h3>Docker 容器</h3><p>容器与镜像管理、启停与创建删除，内置容器 Web 终端直接排障。</p></div>
+        <div class="card"><div class="ico">⛨</div><h3>防火墙</h3><p>nftables 独立表与 INPUT 默认 drop 模式、规则增删改、快照与 SSH 端口保护。</p></div>
+        <div class="card"><div class="ico">⚙</div><h3>系统设置</h3><p>主题与名称持久化、会话管理、数据备份下载与一键恢复、自动备份与平滑重启。</p></div>
       </div>
     </div>
   </section>
@@ -154,15 +158,14 @@ sudo bash scripts/install.sh</pre>
         <p class="sub" style="margin-top:14px">Nginx 反代示例、systemd 服务文件见仓库 <code>deploy/</code> 目录。</p>
       </div>
       <div class="panel">
-        <div class="kicker">Roadmap</div><h2>开发中</h2>
+        <div class="kicker">Next</div><h2>后续演进</h2>
         <ul>
-          <li>Docker 容器与镜像管理</li>
-          <li>安全与登录加固（P0 优先级）</li>
-          <li>防火墙规则管理</li>
-          <li>WAF 与访问控制</li>
-          <li>系统设置、稳定性测试与文档完善</li>
+          <li>WAF 与访问控制策略</li>
+          <li>Docker Compose、镜像加速与在线更新</li>
+          <li>多服务器纳管与批量操作</li>
+          <li>国际化与主题扩展</li>
         </ul>
-        <div class="warn"><b>预览版提示：</b>当前完成约 70%，配置与数据结构仍可能变动，<b>不建议用于生产环境</b>。面板涉及 root 级操作，请通过 Nginx 反代 + HTTPS 部署，并启用 <code>PANEL_REQUIRE_AUTH=1</code>，仅用于可信网络。</div>
+        <div class="warn"><b>安全提示：</b>面板等同服务器 root 权限，请通过 Nginx 反代 + HTTPS 部署并启用 <code>PANEL_REQUIRE_AUTH=1</code>，仅用于可信网络。防火墙默认 drop 模式下请务必先放行 SSH 端口。</div>
       </div>
     </div>
   </section>
